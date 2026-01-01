@@ -1,16 +1,7 @@
-import { createCliRenderer, TextAttributes } from "@opentui/core";
-import { createRoot } from "@opentui/react";
+import { setupSignalHandlers } from "./setup-signal-handlers";
+import { printHeader } from "./print-header";
+import { prompt } from "./prompt";
 
-function App() {
-  return (
-    <box alignItems="center" justifyContent="center" flexGrow={1}>
-      <box justifyContent="center" alignItems="flex-end">
-        <ascii-font font="tiny" text="OpenTUI" />
-        <text attributes={TextAttributes.DIM}>What will you build?</text>
-      </box>
-    </box>
-  );
-}
-
-const renderer = await createCliRenderer();
-createRoot(renderer).render(<App />);
+setupSignalHandlers();
+printHeader();
+prompt();
